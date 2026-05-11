@@ -1,9 +1,18 @@
-LOG_FILE = "logs/app.log"
+from dotenv import load_dotenv
+import os
 
-LOG_FORMAT = (
-    "%(asctime)s | "
-    "%(levelname)s | "
-    "%(method)s | "
-    "%(path)s | "
-    "%(message)s"
-)
+load_dotenv()
+
+BASE_URL = os.getenv("BASE_URL")
+
+EMAIL = os.getenv("EMAIL")
+NAME = os.getenv("NAME")
+ROLL_NO = os.getenv("ROLL_NO")
+ACCESS_CODE = os.getenv("ACCESS_CODE")
+
+CLIENT_ID = os.getenv("CLIENT_ID")
+CLIENT_SECRET = os.getenv("CLIENT_SECRET")
+
+ACCESS_TOKEN = os.getenv("AUTH_TOKEN")
+
+LOG_API_URL = f"{BASE_URL}/logs"

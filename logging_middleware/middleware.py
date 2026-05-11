@@ -2,7 +2,7 @@ import time
 
 from starlette.middleware.base import BaseHTTPMiddleware
 
-from logging_middleware.logger import logger
+from logging_middleware.logger import Log
 
 
 class LoggingMiddleware(BaseHTTPMiddleware):
@@ -13,14 +13,16 @@ class LoggingMiddleware(BaseHTTPMiddleware):
 
         response = await call_next(request)
 
-        process_time = round(time.time() - start_time, 4)
+        process_time = round(
+            time.time() - start_time,
+            4
+        )
 
-        logger.info(
-            f"Status={response.status_code} | Duration={process_time}s",
-            extra={
-                "method": request.method,
-                "path": request.url.path
-            }
+        Log(
+            "backend",
+            "info",
+            "middleware",
+            f"{request.method} {request.url.path} | Status={response.status_code} | Duration={process_time}s"
         )
 
         return response

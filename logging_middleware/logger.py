@@ -1,31 +1,36 @@
-import logging
-import os
+import requests
 
-from logging_middleware.config import LOG_FILE, LOG_FORMAT
-
-
-os.makedirs("logs", exist_ok=True)
-
-
-class RequestFormatter(logging.Formatter):
-    def format(self, record):
-        if not hasattr(record, "method"):
-            record.method = "N/A"
-
-        if not hasattr(record, "path"):
-            record.path = "N/A"
-
-        return super().format(record)
+from logging_middleware.config import (
+    ACCESS_TOKEN,
+    LOG_API_URL
+)
 
 
-logger = logging.getLogger("affordmed_logger")
+def Log(stack, level, package, message):
 
-logger.setLevel(logging.INFO)
+    payload = {
+        "stack": stack,
+        "level": level,
+        "package": package,
+        "message": message
+    }
 
-file_handler = logging.FileHandler(LOG_FILE)
+    headers = {
+        "Authorization": f"Bearer {ACCESS_TOKEN}",
+        "Content-Type": "application/json"
+    }
 
-formatter = RequestFormatter(LOG_FORMAT)
+    try:
 
-file_handler.setFormatter(formatter)
+        response = requests.post(
+            LOG_API_URL,
+            json=payload,
+            headers=headers,
+            timeout=20
+        )
 
-logger.addHandler(file_handler)
+        print("LOG STATUS:", response.status_code)
+
+    except Exception as e:
+
+        print("Logging skipped:", str(e))
